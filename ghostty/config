@@ -1,0 +1,26 @@
+# theme = Selenized Light
+# theme = Solarized Dark Higher Contrast
+theme = solarized_osaka_dark
+foreground = #b4c0c0
+palette = 8=#5f7a82
+minimum-contrast = 3
+
+background-opacity = 0.96
+background-blur-radius = 20
+
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 13
+
+macos-titlebar-style = transparent
+window-decoration = true
+
+# Define o estilo do cursor como bloco
+cursor-style = block
+
+# Mantém o cursor piscando
+cursor-style-blink = true
+cursor-color = #2aa198
+cursor-text = #001419
+
+window-padding-x = 4
+window-padding-y = 2,4
