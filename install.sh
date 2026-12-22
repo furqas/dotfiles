@@ -20,6 +20,15 @@ link() {
 
 link nvim "$CONFIG/nvim"
 link ghostty "$CONFIG/ghostty"
+link claude/statusline.sh "$HOME/.claude/statusline.sh"
+link claude/themes/solarized-osaka.json "$HOME/.claude/themes/solarized-osaka.json"
+
+SETTINGS="$HOME/.claude/settings.json"
+[ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
+tmp=$(mktemp)
+jq '.statusLine = {"type": "command", "command": "~/.claude/statusline.sh", "padding": 0} | .theme = "custom:solarized-osaka"' "$SETTINGS" > "$tmp"
+mv "$tmp" "$SETTINGS"
+echo "settings: statusLine e theme em $SETTINGS"
 
 if [ "$(uname)" = "Darwin" ]; then
   APP="$HOME/Library/Application Support/com.mitchellh.ghostty/config"
